@@ -5,13 +5,13 @@ let db={units:{},poll:[],games:[],tests:[],volume:.8},localOK=true
 try{Object.assign(db,JSON.parse(localStorage.getItem(key)||'{}'))}catch{localOK=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{localOK=false}}
 save()
-const pic=(i=8)=>`<img alt="" src="${zeynovaMedia[i+'.webp']}">`,btn=(s,fn,c='')=>`<button class="${c}" onclick="${fn}">${s}</button>`
+const pic=(i=8)=>`<img alt="" src="${i}.webp">`,btn=(s,fn,c='')=>`<button class="${c}" onclick="${fn}">${s}</button>`
 const ico=(path)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`
 const icon=(title,path,fn)=>`<button class="round" aria-label="${title}" onclick="${fn}">${ico(path)}</button>`
 const rand=n=>Math.floor(Math.random()*n),mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const date=()=>new Date().toLocaleDateString('tr-TR'),uniq=a=>[...new Set(a)]
 let ctx,sound,source,seq=0,url,route=['splash'],openGate=false,lockTimer,serial=0,elapsed=0
-async function media(path){const r=await fetch(zeynovaMedia[path] || path);if(!r.ok)throw Error('Medya henüz hazır değil');return r.blob()}
+async function media(path){const r=await fetch(path);if(!r.ok)throw Error('Medya henüz hazır değil');return r.blob()}
 function enable(){
  if(!window.AudioContext)return;if(!ctx){try{ctx=new AudioContext({sampleRate:22050})}catch{ctx=new AudioContext()};sound=audioChunk(0)}
  if(ctx.state==='suspended')ctx.resume()
